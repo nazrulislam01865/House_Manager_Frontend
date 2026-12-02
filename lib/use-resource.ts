@@ -17,12 +17,17 @@ export function useResource<T>(path: string | null) {
     setLoading(true);
     setError("");
     api<T>(path, { signal: c.signal })
-      .then(setData)
+      .then((result) => {
+        if (!c.signal.aborted)
+          setData(result);
+      })
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e.message);
+        if (!c.signal.aborted && e.name !== "AbortError")
+          setError(e.message);
       })
       .finally(() => {
-        if (!c.signal.aborted) setLoading(false);
+        if (!c.signal.aborted)
+          setLoading(false);
       });
     return () => c.abort();
   }, [path, tick]);

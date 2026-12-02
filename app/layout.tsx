@@ -6,8 +6,8 @@ import "@fontsource/inter/700.css";
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 export const metadata: Metadata = {
-  title: "HouseLedger · Admin workspace",
-  description: "HouseLedger property and collections administration",
+  title: "Rentora · Admin workspace",
+  description: "Rentora property and collections administration",
 };
 export default function RootLayout({
   children,

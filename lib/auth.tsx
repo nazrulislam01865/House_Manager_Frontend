@@ -40,14 +40,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   if (loading)
     return (
       <div className="auth-screen">
-        <p>Connecting to HouseLedger…</p>
+        <p>Connecting to Rentora…</p>
       </div>
     );
   if (!user)
     return (
       <div className="auth-screen">
         <section className="card auth-card">
-          <h1>HouseLedger</h1>
+          <h1>Rentora</h1>
           <p>Sign in to your admin workspace.</p>
           <form
             className="stack"

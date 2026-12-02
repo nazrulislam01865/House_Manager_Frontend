@@ -80,7 +80,7 @@ export function money(minor: string | number = "0") {
     v = negative ? -n : n;
   const fraction = (v % BigInt(100)).toString().padStart(2, "0");
   return (
-    "BDT " +
+    "৳" +
     (negative ? "-" : "") +
     (v / BigInt(100)).toLocaleString("en-GB") +
     (fraction === "00" ? "" : "." + fraction)
